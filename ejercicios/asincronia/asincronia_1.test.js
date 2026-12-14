@@ -35,14 +35,17 @@ const failureCallback = (error) => {
 };
 
 //--------- ⬇️ Modifica el código de abajo ⬇️ ------------//
-function cargarDatos() {
-  getUser(1, (user) => {
-    getOrders(user, (orders) => {
-      getPrefs(user, (prefs) => {
-        console.log(user, orders, prefs);
-      }, failureCallback);
-    }, failureCallback);
-  }, failureCallback);
+async function cargarDatos() {
+  try{
+  let user =  await getUser(1)
+  let orders = await getOrders(user)
+  let prefs = await getPrefs(user)
+  
+  console.log(user, orders, prefs);
+  } catch (error){
+    failureCallback(error)
+  }
+
 }
 //--------- ⬆️ Modifica el código de arriba ⬆️ -----------//
 

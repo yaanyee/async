@@ -36,15 +36,18 @@ const failureCallback = (error) => {
 };
 
 //--------- ⬇️ Modifica el código de abajo ⬇️ ------------//
-function cargarDatos() {
-  getUser(1, (user) => {
-    getOrders(user, (orders) => {
-      getPrefs(user, (prefs) => {
-        console.log(user, orders, prefs);
-      }, failureCallback);
-    }, failureCallback);
-  }, failureCallback);
+
+async function cargarDatos() {
+  const user = await getUser(1);
+
+  const [orders, prefs] = await Promise.all([
+    getOrders(user),
+    getPrefs(user)
+  ]);
+
+  console.log(user, orders, prefs);
 }
+
 //--------- ⬆️ Modifica el código de arriba ⬆️ -----------//
 
 describe("Ejercicio 2: La versión más rápida", () => {
